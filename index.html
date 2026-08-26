@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Douglas R. Crocker Jr. — Electrical & Computer Engineer working at the intersection of embedded systems, signal processing, and machine learning.">
+<title>Douglas R. Crocker Jr. — Electrical &amp; Computer Engineer</title>
+<style>
+  :root {
+    --bg: #fafbfc;
+    --surface: #ffffff;
+    --ink: #1a2332;
+    --ink-soft: #46536a;
+    --accent: #0b5563;
+    --accent-strong: #063d48;
+    --accent-tint: #e3f0f2;
+    --border: #dde3ea;
+    --tag-bg: #eef2f6;
+    --tag-ink: #35455e;
+    --shadow: 0 1px 3px rgba(16, 32, 54, 0.08), 0 4px 14px rgba(16, 32, 54, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10161f;
+      --surface: #182130;
+      --ink: #e8edf4;
+      --ink-soft: #a8b4c6;
+      --accent: #5cc3d4;
+      --accent-strong: #8ad7e4;
+      --accent-tint: #123a44;
+      --border: #2a3547;
+      --tag-bg: #232f42;
+      --tag-ink: #c3cede;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.0625rem;
+  }
+  .skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: var(--accent); color: #fff; padding: 0.6rem 1rem; z-index: 100;
+    border-radius: 0 0 6px 0;
+  }
+  .skip-link:focus { left: 0; }
+  a { color: var(--accent); }
+  a:hover, a:focus-visible { color: var(--accent-strong); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  /* ---------- Navigation ---------- */
+  header.site-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 60rem; margin: 0 auto; padding: 0.8rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .nav-name { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; }
+  nav a:hover { color: var(--accent); }
+
+  main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding-top: 3.5rem; }
+  h2 {
+    font-size: 1.5rem; letter-spacing: 0.01em; margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 4.5rem 0 1rem; }
+  .hero .kicker {
+    color: var(--accent); font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; font-size: 0.8rem; margin-bottom: 0.75rem;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+  .hero .tagline { font-size: 1.2rem; color: var(--ink-soft); max-width: 42rem; margin-bottom: 1.75rem; }
+  .hero .tagline strong { color: var(--ink); }
+  .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 650; font-size: 0.95rem;
+    padding: 0.6rem 1.15rem; border-radius: 8px; border: 1.5px solid var(--accent);
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary { color: #0c1218; }
+    .btn-primary:hover, .btn-primary:focus-visible { color: #0c1218; }
+  }
+  .btn-ghost { color: var(--accent); background: transparent; }
+  .btn-ghost:hover, .btn-ghost:focus-visible { background: var(--accent-tint); }
+  .contact-line { color: var(--ink-soft); font-size: 0.95rem; }
+  .contact-line a { font-weight: 600; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+  @media (max-width: 44rem) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid p + p { margin-top: 1rem; }
+  .fact-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem 1.4rem; box-shadow: var(--shadow); align-self: start;
+  }
+  .fact-card h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.75rem; }
+  .fact-card ul { list-style: none; }
+  .fact-card li { padding: 0.45rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+  .fact-card li:last-child { border-bottom: none; }
+  .fact-card li strong { display: block; font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ---------- Projects ---------- */
+  .project {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 1.75rem 1.9rem; margin-bottom: 1.75rem;
+  }
+  .project-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.35rem; }
+  .project h3 { font-size: 1.25rem; }
+  .project .venue { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+  .project .summary { color: var(--ink-soft); margin-bottom: 1.1rem; }
+  .facet { margin-bottom: 0.9rem; }
+  .facet h4 {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 0.25rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+  .tags li {
+    list-style: none; background: var(--tag-bg); color: var(--tag-ink);
+    font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 999px;
+  }
+
+  /* ---------- Experience ---------- */
+  .xp { border-left: 2px solid var(--border); padding-left: 1.5rem; }
+  .xp-item { position: relative; padding-bottom: 1.6rem; }
+  .xp-item:last-child { padding-bottom: 0; }
+  .xp-item::before {
+    content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.5rem;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  }
+  .xp-item h3 { font-size: 1.05rem; }
+  .xp-item .meta { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+  /* ---------- Publications ---------- */
+  .pub-list { list-style: none; }
+  .pub-list li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem 1.25rem; margin-bottom: 0.8rem; box-shadow: var(--shadow);
+  }
+  .pub-list .pub-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); display: block; margin-bottom: 0.2rem; }
+
+  /* ---------- Resume ---------- */
+  .resume-card {
+    background: var(--accent-tint); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.75rem 1.9rem; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  }
+  .resume-card p { max-width: 34rem; color: var(--ink-soft); }
+  .resume-card p strong { color: var(--ink); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 2.5rem 1.25rem 3rem; text-align: center; color: var(--ink-soft); font-size: 0.95rem;
+  }
+  footer .foot-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap; }
+  footer a { font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Douglas R. Crocker Jr.</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Patents &amp; Publications</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO / HOMEPAGE ============ -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <p class="kicker">Electrical &amp; Computer Engineer</p>
+    <h1>Douglas R. Crocker&nbsp;Jr.</h1>
+    <p class="tagline">
+      I build systems where <strong>embedded hardware, signal processing, and machine learning meet</strong> —
+      from compute-in-memory research platforms to federated learning for 5G, with two patents pending at Tektronix.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="Douglas_Crocker_Resume.pdf" download>Download Resume (PDF)</a>
+    </div>
+    <p class="contact-line">
+      M.S. Electrical &amp; Computer Engineering, Oregon State University ·
+      <a href="mailto:drcrockerjr@gmail.com">drcrockerjr@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/douglas-crocker-jr/">LinkedIn</a> ·
+      <a href="https://github.com/drcrockerjr">GitHub</a>
+    </p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About Me</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          I am an electrical and computer engineer completing my M.S. in Electrical and Computer Engineering at
+          Oregon State University (GPA 3.9), where I also earned my B.S. with a minor in Computer Science. My work
+          sits at the intersection of three disciplines that are usually kept apart: embedded systems, signal
+          processing, and machine learning. I like problems where all three collide — where a model has to run on
+          real hardware, under real timing constraints, on real signals.
+        </p>
+        <p>
+          At Tektronix, I have spent the past two years as an AI/ML software design engineering intern developing
+          novel signal-analysis techniques, including a federated learning system for 5G MIMO beamforming and a
+          bispectral neural network for representation learning — work that has produced two pending patents and a
+          second-author conference publication. In parallel, my graduate research focuses on compute-in-memory
+          systems, building the embedded control layer for an RRAM memristor crossbar that performs
+          multiply-accumulate operations directly in memory.
+        </p>
+        <p>
+          Before graduate school, I led a five-person team at the OPEnS Lab that designed, built, and deployed 56
+          wireless air-quality sensing units for wildfire smoke research — an experience that taught me that
+          engineering leadership means owning a system's full lifecycle, from PCB bring-up to a $70K production
+          budget. As Treasurer on the National Society of Black Engineers Region 6 Executive Board, I oversaw
+          $100K in funding for more than 94 chapters across the West Coast.
+        </p>
+        <p>
+          <strong>My goal</strong> is to work as an engineer on hardware-aware machine learning systems — the kind of
+          instrumentation, communications, and edge-AI products where understanding both the silicon and the
+          statistics is the difference between a demo and a deployable system.
+        </p>
+      </div>
+      <aside class="fact-card" aria-label="Quick facts">
+        <h3>At a Glance</h3>
+        <ul>
+          <li><strong>Education</strong> M.S. ECE, Oregon State University (2026) — GPA 3.9</li>
+          <li><strong>Currently</strong> AI/ML Engineering Intern, Tektronix · Graduate Researcher, OSU</li>
+          <li><strong>Patents</strong> 2 pending (Tektronix, 2025)</li>
+          <li><strong>Languages</strong> Python, C++, C, MATLAB</li>
+          <li><strong>Focus</strong> Embedded ML · Signal Processing · Compute-in-Memory</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Selected Projects</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Compute-in-Memory Control System for an RRAM Memristor Crossbar</h3>
+        <p class="venue">Graduate Research · Oregon State University · 2025–Present</p>
+      </div>
+      <p class="summary">
+        An embedded control platform that lets researchers program and read individual memristor cells in an
+        analog compute-in-memory array — hardware that performs neural-network math inside memory itself.
+      </p>
+      <div class="facet">
+        <h4>Context</h4>
+        <p>
+          Compute-in-memory (CIM) architectures promise dramatic energy savings for AI workloads by computing
+          multiply-accumulate (MAC) operations directly within RRAM memory arrays instead of shuttling data to a
+          processor. But research crossbar chips are useless without a precise, flexible way to address and
+          drive each cell. My lab needed a control system that could target any cell in the array, on demand,
+          from a researcher's desk.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>My Role</h4>
+        <p>
+          I designed and built the full embedded control stack: a C++ driver on the ESP32 that achieves per-cell
+          addressing through cascaded serial-in/parallel-out (SIPO) shift registers, with a UDP-based command
+          protocol so experiments can be orchestrated remotely over the network.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>Impact</h4>
+        <p>
+          The platform enables true in-memory MAC operations on the crossbar and turned a bare research chip
+          into a usable experimental instrument — the foundation for my group's ongoing work on analog AI
+          acceleration and my patent-pending work on per-channel in-memory feature extraction.
+        </p>
+      </div>
+      <ul class="tags" aria-label="Technologies used">
+        <li>C++</li><li>ESP32</li><li>RRAM / Memristors</li><li>Compute-in-Memory</li><li>UDP Networking</li><li>Digital Interfaces</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Federated Learning for 5G MIMO Beamforming Prediction</h3>
+        <p class="venue">Tektronix, Inc. · AI/ML Engineering Internship · 2024–Present</p>
+      </div>
+      <p class="summary">
+        A distributed machine-learning system that trains beamforming models across multiple nodes without
+        centralizing the data — improving 5G codebook prediction accuracy by 10%.
+      </p>
+      <div class="facet">
+        <h4>Context</h4>
+        <p>
+          In 5G systems, base stations steer radio energy toward users by selecting beamforming codebook
+          entries. Predicting the right entry quickly is a machine-learning problem, but the signal data needed
+          to train such models is distributed across devices and often cannot be pooled in one place — for both
+          bandwidth and data-governance reasons.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>My Role</h4>
+        <p>
+          I developed a gRPC-based federated learning framework in PyTorch that trains an ensemble of LeNet
+          convolutional neural networks across distributed clients, aggregating model updates rather than raw
+          signal data. I owned the system end to end: the communication layer, the training orchestration, and
+          the evaluation methodology.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>Impact</h4>
+        <p>
+          The system improved MIMO beamforming codebook index prediction accuracy by 10% over the baseline while
+          keeping training data decentralized. The broader research direction contributed to my second-author
+          paper on traceability for federated machine-learned operators, accepted to the FLICS 2026 conference.
+        </p>
+      </div>
+      <ul class="tags" aria-label="Technologies used">
+        <li>PyTorch</li><li>Python</li><li>gRPC</li><li>Federated Learning</li><li>5G / MIMO</li><li>CNN Ensembles</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Distributed AI Glass-Shatter Detection System</h3>
+        <p class="venue">Embedded Systems Design Project · Oregon State University</p>
+      </div>
+      <p class="summary">
+        A battery-friendly IoT security sensor that listens for the acoustic signature of breaking glass and
+        classifies it in real time with an on-device neural network.
+      </p>
+      <div class="facet">
+        <h4>Context</h4>
+        <p>
+          Acoustic glass-break detection is a classic edge-AI challenge: the system must continuously capture
+          audio, extract meaningful features, and run a classifier — all on a microcontroller with tight power
+          and compute budgets, and with low enough latency to be useful as a security device.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>My Role</h4>
+        <p>
+          I built the embedded foundation and the signal chain: a custom PCB, BLE connectivity for IoT
+          reporting, and external ADC audio acquisition over I2S with DMA so samples stream to memory without
+          burdening the CPU. I structured the firmware around FreeRTOS tasks to keep acquisition, feature
+          extraction, and communication running concurrently, and implemented the ML pipeline — MFCC and Mel
+          spectrogram transforms feeding an LSTM network for real-time classification.
+        </p>
+      </div>
+      <div class="facet">
+        <h4>Impact</h4>
+        <p>
+          The result is a complete sensor-to-inference system that demonstrates the full edge-AI stack —
+          hardware design, real-time firmware, DSP feature engineering, and recurrent neural network
+          classification — working together on constrained hardware.
+        </p>
+      </div>
+      <ul class="tags" aria-label="Technologies used">
+        <li>FreeRTOS</li><li>PCB Design</li><li>BLE</li><li>I2S + DMA</li><li>MFCC / DSP</li><li>LSTM</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" aria-labelledby="xp-h">
+    <h2 id="xp-h">Experience</h2>
+    <div class="xp">
+      <div class="xp-item">
+        <h3>AI/ML Software Design Engineering Intern — Tektronix, Inc.</h3>
+        <p class="meta">Beaverton, OR · May 2024 – Present</p>
+        <p>
+          Research and development of ML-driven signal analysis: bispectral neural networks for representation
+          learning, nonlinear calibration algorithms for dynamic signal paths, federated learning for 5G MIMO,
+          and porting a CUDA FIR-filter/rasterization codebase to SYCL/ROCm C++ for Intel and AMD NPU
+          architectures. Two patents pending.
+        </p>
+      </div>
+      <div class="xp-item">
+        <h3>Graduate Researcher — Mixed Signals Lab, Oregon State University</h3>
+        <p class="meta">Corvallis, OR · June 2025 – Present</p>
+        <p>
+          Embedded control systems for RRAM memristor compute-in-memory research, enabling in-memory MAC
+          operations for analog AI acceleration.
+        </p>
+      </div>
+      <div class="xp-item">
+        <h3>Undergraduate Research Team Lead — OPEnS Lab, Oregon State University</h3>
+        <p class="meta">Corvallis, OR · March 2023 – May 2025</p>
+        <p>
+          Led a five-person team building 56 wireless air-quality IoT sensing units for wildfire smoke research
+          in Oregon vineyards — managing a $70K production budget and the full device lifecycle, and designing
+          and validating PCBs integrating I2C sensors and LTE modules.
+        </p>
+      </div>
+      <div class="xp-item">
+        <h3>Electrical &amp; Computer Engineering Intern — Naval Nuclear Laboratory</h3>
+        <p class="meta">Schenectady, NY · June 2023 – September 2023</p>
+        <p>
+          Developed a C++ stereo computer-vision system on an NVIDIA Jetson TX2 with OpenCV.
+        </p>
+      </div>
+      <div class="xp-item">
+        <h3>Treasurer, Region 6 Executive Board — National Society of Black Engineers</h3>
+        <p class="meta">West Coast Region</p>
+        <p>
+          Oversaw $100K in funding and reimbursements supporting the leadership of 94+ NSBE chapters, sharing
+          decision-making responsibility for programs across the West Coast.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PATENTS & PUBLICATIONS ============ -->
+  <section id="publications" aria-labelledby="pub-h">
+    <h2 id="pub-h">Patents &amp; Publications</h2>
+    <ul class="pub-list">
+      <li>
+        <span class="pub-type">Patent Pending</span>
+        Residual Gated Triggering with Zero-Shot Forecasting for Multichannel Signal Acquisition. Tektronix, Inc., 2025.
+      </li>
+      <li>
+        <span class="pub-type">Patent Pending</span>
+        Per-Channel Compute-in-Memory Feature Extraction for Real-Time Signal Acquisition and Cross-Channel Prediction. Tektronix, Inc., 2025.
+      </li>
+      <li>
+        <span class="pub-type">Conference Paper — Accepted</span>
+        Eigenstructure-Based Traceability Mechanisms for Federated Machine-Learned Operators and Triggers. FLICS 2026 (second author).
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section id="resume" aria-labelledby="resume-h">
+    <h2 id="resume-h">Resume</h2>
+    <div class="resume-card">
+      <p>
+        <strong>One page, current as of August 2026.</strong> Covers education, industry and research experience,
+        technical skills, patents, and leadership. Available as an accessible PDF.
+      </p>
+      <a class="btn btn-primary" href="Douglas_Crocker_Resume.pdf" download>Download Resume (PDF)</a>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>
+      I'm completing my M.S. in August 2026 and am interested in full-time roles in embedded machine learning,
+      signal processing, and hardware-aware AI systems. The fastest way to reach me is email:
+      <a href="mailto:drcrockerjr@gmail.com">drcrockerjr@gmail.com</a>.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="mailto:drcrockerjr@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/douglas-crocker-jr/">LinkedIn</a>
+    <a href="https://github.com/drcrockerjr">GitHub</a>
+  </div>
+  <p>© 2026 Douglas R. Crocker Jr.</p>
+</footer>
+</body>
+</html>
